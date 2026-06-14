@@ -60,9 +60,14 @@ clean:
 	rm -f $(TARGET).elf $(TARGET).srec
 	rm -f src/*.o
 	rm -f Project_Settings/Startup_Code/*.o
+	rm -f *.map
 
+# lsblk
+# sudo blkid /dev/sdb1
 flash: $(TARGET).elf
+	ls -l /mnt/opensda
 	arm-none-eabi-objcopy -O srec $(TARGET).elf $(TARGET).srec
+	lsusb
 	sudo rm -f /mnt/opensda/$(TARGET).srec
 	sync
 	sleep 1
